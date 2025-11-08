@@ -18,6 +18,7 @@ A powerful MCP server for Google search that enables parallel searching with mul
 - **User Behavior Simulation**: Simulates real user browsing patterns to reduce the possibility of detection by search engines
 - **Structured Data**: Returns structured search results in JSON format for easy processing and analysis
 - **Configurable Parameters**: Supports various parameter configurations such as search result limits, timeout settings, locale settings, etc.
+- **🆕 Proxy Support**: Full proxy server support with authentication for services like Oxylabs, Bright Data, etc.
 
 ## Quick Start
 
@@ -70,6 +71,9 @@ Windows: `%APPDATA%/Claude/claude_desktop_config.json`
     - `noSaveState`: Whether to avoid saving browser state, default is false
     - `locale`: Locale setting for search results, default is en-US
     - `debug`: Whether to enable debug mode (showing browser window), overrides the --debug flag in command line
+    - `proxyServer`: Proxy server URL (e.g., 'http://proxy.example.com:8000')
+    - `proxyUsername`: Proxy username (supports Oxylabs format: 'user-USERNAME-country-US')
+    - `proxyPassword`: Proxy password
 
 **Example usage**:
 
@@ -135,6 +139,23 @@ Use the search tool to search for "machine learning" and "artificial intelligenc
   Please use Chinese locale (zh-CN) for searching
   ```
   This will set the `locale: "zh-CN"` parameter.
+
+### Using Proxy Servers
+
+#### Configure Proxy (e.g., Oxylabs)
+
+- **With Geographic Targeting**: To search from a specific country using a proxy:
+  ```
+  Search for "AI tools" using proxy server dc.oxylabs.io:8000 with US location
+  ```
+  This will use proxy parameters to route traffic through the specified country.
+
+**Example with Oxylabs:**
+```
+Use proxy server http://dc.oxylabs.io:8000 with username user-regenai_E08Ee-country-US and password Regenai_2024
+```
+
+📚 **See detailed proxy documentation**: [PROXY_USAGE.md](./PROXY_USAGE.md) | [OXYLABS_QUICKSTART.md](./OXYLABS_QUICKSTART.md)
 
 ### Debugging and Troubleshooting
 

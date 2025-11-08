@@ -1,3 +1,9 @@
+export interface ProxyConfig {
+  server: string;
+  username?: string;
+  password?: string;
+}
+
 export interface SearchOptions {
   limit?: number;
   timeout?: number;
@@ -5,6 +11,7 @@ export interface SearchOptions {
   noSaveState?: boolean;
   locale?: string;
   debug?: boolean;
+  proxy?: ProxyConfig;
 }
 
 export interface SearchResult {

@@ -44,6 +44,21 @@ export const searchGoogleTool = {
         description:
           "Whether to enable debug mode (showing browser window), overrides the --debug command line flag if specified",
       },
+      proxyServer: {
+        type: "string",
+        description:
+          "Proxy server URL (e.g., 'http://proxy.example.com:8000')",
+      },
+      proxyUsername: {
+        type: "string",
+        description:
+          "Proxy username (can include parameters like 'user-USERNAME-country-US' for services like Oxylabs)",
+      },
+      proxyPassword: {
+        type: "string",
+        description:
+          "Proxy password",
+      },
     },
     required: ["queries"],
   },
@@ -65,7 +80,12 @@ export async function searchGoogle(args: any) {
     timeout: Number(args?.timeout) || 60000,
     noSaveState: args?.noSaveState === true,
     locale: String(args?.locale || "en-US"),
-    debug: args?.debug !== undefined ? args?.debug : isDebugMode // Use tool param if provided, otherwise use command line flag
+    debug: args?.debug !== undefined ? args?.debug : isDebugMode, // Use tool param if provided, otherwise use command line flag
+    proxy: args?.proxyServer ? {
+      server: String(args.proxyServer),
+      username: args?.proxyUsername ? String(args.proxyUsername) : undefined,
+      password: args?.proxyPassword ? String(args.proxyPassword) : undefined,
+    } : undefined
   };
 
   // Log search parameters

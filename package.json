@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^0.6.0",
+    "dotenv": "^17.2.3",
     "playwright": "^1.42.1"
   },
   "devDependencies": {
